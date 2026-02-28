@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MathLibrary.Client/MathLibrary.Client.csproj" />
+  <Project Path="MathLibrary/MathLibrary.csproj" />
+</Solution>
