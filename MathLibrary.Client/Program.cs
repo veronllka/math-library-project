@@ -37,7 +37,7 @@ bool hasRoots = Calculator.SolveQuadratic(1, -3, 2, out x1, out x2);
 
 if (hasRoots)
 {
-    Console.WriteLine($"Уравнение x² - 3x + 2 = 0");
+    Console.WriteLine("Уравнение x² - 3x + 2 = 0");
     Console.WriteLine($"x1 = {x1}, x2 = {x2}");
 }
 Console.WriteLine();
@@ -97,6 +97,13 @@ catch (Exception ex)
 {
     Console.WriteLine($"Ошибка при возведении в степень: {ex.Message}");
 }
+
+Console.WriteLine();
+Console.WriteLine("7. Расширенные математические функции");
+Console.WriteLine($"Площадь круга с радиусом 5 = {Calculator.CircleArea(5):F2}");
+Console.WriteLine($"25 °C = {Calculator.CelsiusToFahrenheit(25):F2} °F");
+Console.WriteLine($"77 °F = {Calculator.FahrenheitToCelsius(77):F2} °C");
+Console.WriteLine($"Гипотенуза для катетов 3 и 4 = {Calculator.Hypotenuse(3, 4):F2}");
 
 Console.WriteLine();
 Console.WriteLine("Проверка завершена.");

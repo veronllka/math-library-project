@@ -118,6 +118,41 @@ namespace MathLibrary
             return true;
         }
 
+        // Новые методы для ветки extended-math
+
+        public static double CircleArea(double radius)
+        {
+            ValidateFinite(radius, nameof(radius));
+
+            if (radius < 0)
+                throw new ArgumentOutOfRangeException(nameof(radius), "Радиус не может быть отрицательным.");
+
+            return Math.PI * radius * radius;
+        }
+
+        public static double CelsiusToFahrenheit(double celsius)
+        {
+            ValidateFinite(celsius, nameof(celsius));
+            return celsius * 9 / 5 + 32;
+        }
+
+        public static double FahrenheitToCelsius(double fahrenheit)
+        {
+            ValidateFinite(fahrenheit, nameof(fahrenheit));
+            return (fahrenheit - 32) * 5 / 9;
+        }
+
+        public static double Hypotenuse(double a, double b)
+        {
+            ValidateFinite(a, nameof(a));
+            ValidateFinite(b, nameof(b));
+
+            if (a < 0 || b < 0)
+                throw new ArgumentOutOfRangeException("Катеты не могут быть отрицательными.");
+
+            return Math.Sqrt(a * a + b * b);
+        }
+
         private static void ValidateFinite(double value, string paramName)
         {
             if (double.IsNaN(value) || double.IsInfinity(value))
