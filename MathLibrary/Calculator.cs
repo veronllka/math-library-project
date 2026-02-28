@@ -5,6 +5,7 @@ namespace MathLibrary
     public static class Calculator
     {
         private const double Epsilon = 1e-10;
+        private const int MaxFactorialArgument = 20;
 
         public static double Add(double a, double b)
         {
@@ -33,7 +34,7 @@ namespace MathLibrary
             ValidateFinite(b, nameof(b));
 
             if (Math.Abs(b) < Epsilon)
-                throw new DivideByZeroException("Делитель не может быть равен нулю.");
+                throw new DivideByZeroException("Деление на ноль невозможно. Делитель должен быть отличен от нуля.");
 
             return a / b;
         }
@@ -64,22 +65,26 @@ namespace MathLibrary
         {
             ValidateFinite(number, nameof(number));
             ValidateFinite(power, nameof(power));
+
+            if (Math.Abs(number) < Epsilon && power < 0)
+                throw new ArgumentException("Нельзя возводить ноль в отрицательную степень.");
+
             return Math.Pow(number, power);
         }
 
         public static long Factorial(int n)
         {
             if (n < 0)
-                throw new ArgumentOutOfRangeException(nameof(n), "Факториал вычисляется только для неотрицательных чисел.");
+                throw new ArgumentOutOfRangeException(nameof(n), "Факториал определен только для неотрицательных целых чисел.");
+
+            if (n > MaxFactorialArgument)
+                throw new ArgumentOutOfRangeException(nameof(n), $"Слишком большое значение. Для типа long допустим факториал только до {MaxFactorialArgument}.");
 
             long result = 1;
 
-            checked
+            for (int i = 2; i <= n; i++)
             {
-                for (int i = 2; i <= n; i++)
-                {
-                    result *= i;
-                }
+                result *= i;
             }
 
             return result;
@@ -95,12 +100,12 @@ namespace MathLibrary
             x2 = null;
 
             if (Math.Abs(a) < Epsilon)
-                throw new ArgumentException("Коэффициент a не может быть равен 0 для квадратного уравнения.", nameof(a));
+                throw new ArgumentException("Коэффициент a не может быть равен 0, иначе уравнение не является квадратным.", nameof(a));
 
             double discriminant = b * b - 4 * a * c;
 
             if (discriminant < -Epsilon)
-                return false;
+                throw new InvalidOperationException("Квадратное уравнение не имеет действительных корней, потому что дискриминант меньше нуля.");
 
             if (Math.Abs(discriminant) < Epsilon)
             {
