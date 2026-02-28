@@ -4,7 +4,10 @@ namespace MathLibrary
 {
     public static class Calculator
     {
+        // Погрешность для сравнения вещественных чисел
         private const double Epsilon = 1e-10;
+
+        // Максимально допустимое значение для факториала в типе long
         private const int MaxFactorialArgument = 20;
 
         public static double Add(double a, double b)
@@ -32,10 +35,7 @@ namespace MathLibrary
         {
             ValidateFinite(a, nameof(a));
             ValidateFinite(b, nameof(b));
-
-            if (Math.Abs(b) < Epsilon)
-                throw new DivideByZeroException("Деление на ноль невозможно. Делитель должен быть отличен от нуля.");
-
+            ValidateDivisor(b);
             return a / b;
         }
 
@@ -50,44 +50,40 @@ namespace MathLibrary
             if (number % 2 == 0)
                 return false;
 
-            int limit = (int)Math.Sqrt(number);
+            int maxDivisor = (int)Math.Sqrt(number);
 
-            for (int i = 3; i <= limit; i += 2)
+            for (int divisor = 3; divisor <= maxDivisor; divisor += 2)
             {
-                if (number % i == 0)
+                if (number % divisor == 0)
                     return false;
             }
 
             return true;
         }
 
-        public static double Power(double number, double power)
+        public static double Power(double number, double exponent)
         {
             ValidateFinite(number, nameof(number));
-            ValidateFinite(power, nameof(power));
+            ValidateFinite(exponent, nameof(exponent));
 
-            if (Math.Abs(number) < Epsilon && power < 0)
+            if (Math.Abs(number) < Epsilon && exponent < 0)
                 throw new ArgumentException("Нельзя возводить ноль в отрицательную степень.");
 
-            return Math.Pow(number, power);
+            return Math.Pow(number, exponent);
         }
 
         public static long Factorial(int n)
         {
-            if (n < 0)
-                throw new ArgumentOutOfRangeException(nameof(n), "Факториал определен только для неотрицательных целых чисел.");
+            ValidateFactorialArgument(n);
 
-            if (n > MaxFactorialArgument)
-                throw new ArgumentOutOfRangeException(nameof(n), $"Слишком большое значение. Для типа long допустим факториал только до {MaxFactorialArgument}.");
+            long factorial = 1;
 
-            long result = 1;
-
-            for (int i = 2; i <= n; i++)
+            for (int multiplier = 2; multiplier <= n; multiplier++)
             {
-                result *= i;
+                factorial *= multiplier;
             }
 
-            return result;
+            return factorial;
         }
 
         public static bool SolveQuadratic(double a, double b, double c, out double? x1, out double? x2)
@@ -95,30 +91,29 @@ namespace MathLibrary
             ValidateFinite(a, nameof(a));
             ValidateFinite(b, nameof(b));
             ValidateFinite(c, nameof(c));
+            ValidateQuadraticCoefficient(a);
 
             x1 = null;
             x2 = null;
-
-            if (Math.Abs(a) < Epsilon)
-                throw new ArgumentException("Коэффициент a не может быть равен 0, иначе уравнение не является квадратным.", nameof(a));
 
             double discriminant = b * b - 4 * a * c;
 
             if (discriminant < -Epsilon)
                 throw new InvalidOperationException("Квадратное уравнение не имеет действительных корней, потому что дискриминант меньше нуля.");
 
+            double denominator = 2 * a;
+
             if (Math.Abs(discriminant) < Epsilon)
             {
-                x1 = -b / (2 * a);
+                x1 = -b / denominator;
                 x2 = x1;
                 return true;
             }
 
-            double sqrtDiscriminant = Math.Sqrt(discriminant);
-            double denominator = 2 * a;
+            double discriminantRoot = Math.Sqrt(discriminant);
 
-            x1 = (-b + sqrtDiscriminant) / denominator;
-            x2 = (-b - sqrtDiscriminant) / denominator;
+            x1 = (-b + discriminantRoot) / denominator;
+            x2 = (-b - discriminantRoot) / denominator;
 
             return true;
         }
@@ -127,6 +122,27 @@ namespace MathLibrary
         {
             if (double.IsNaN(value) || double.IsInfinity(value))
                 throw new ArgumentException("Аргумент должен быть конечным числом.", paramName);
+        }
+
+        private static void ValidateDivisor(double divisor)
+        {
+            if (Math.Abs(divisor) < Epsilon)
+                throw new DivideByZeroException("Деление на ноль невозможно. Делитель должен быть отличен от нуля.");
+        }
+
+        private static void ValidateFactorialArgument(int n)
+        {
+            if (n < 0)
+                throw new ArgumentOutOfRangeException(nameof(n), "Факториал определен только для неотрицательных целых чисел.");
+
+            if (n > MaxFactorialArgument)
+                throw new ArgumentOutOfRangeException(nameof(n), $"Слишком большое значение. Для типа long допустим факториал только до {MaxFactorialArgument}.");
+        }
+
+        private static void ValidateQuadraticCoefficient(double a)
+        {
+            if (Math.Abs(a) < Epsilon)
+                throw new ArgumentException("Коэффициент a не может быть равен 0, иначе уравнение не является квадратным.", nameof(a));
         }
     }
 }
