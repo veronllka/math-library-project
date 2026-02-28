@@ -50,9 +50,7 @@ namespace MathLibrary
             if (number % 2 == 0)
                 return false;
 
-            int maxDivisor = (int)Math.Sqrt(number);
-
-            for (int divisor = 3; divisor <= maxDivisor; divisor += 2)
+            for (int divisor = 3; divisor * divisor <= number; divisor += 2)
             {
                 if (number % divisor == 0)
                     return false;
