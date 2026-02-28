@@ -1,64 +1,101 @@
 ﻿using MathLibrary;
+using System.Text;
 
-Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.OutputEncoding = Encoding.UTF8;
 
-Console.WriteLine("Демонстрация работы MathLibrary.dll");
-Console.WriteLine(new string('=', 40));
+Console.WriteLine("Демонстрация работы библиотеки MathLibrary");
+Console.WriteLine(new string('=', 50));
 Console.WriteLine();
 
-Console.WriteLine("Арифметические операции");
-Console.WriteLine($"Сложение: 10 + 4 = {Calculator.Add(10, 4)}");
-Console.WriteLine($"Вычитание: 10 - 4 = {Calculator.Subtract(10, 4)}");
-Console.WriteLine($"Умножение: 10 * 4 = {Calculator.Multiply(10, 4)}");
-Console.WriteLine($"Деление: 10 / 4 = {Calculator.Divide(10, 4)}");
+Console.WriteLine("1. Арифметические операции");
+Console.WriteLine($"10 + 4 = {Calculator.Add(10, 4)}");
+Console.WriteLine($"10 - 4 = {Calculator.Subtract(10, 4)}");
+Console.WriteLine($"10 * 4 = {Calculator.Multiply(10, 4)}");
+Console.WriteLine($"10 / 4 = {Calculator.Divide(10, 4)}");
 Console.WriteLine();
 
-Console.WriteLine("Обработка исключений");
+Console.WriteLine("2. Возведение в степень");
+Console.WriteLine($"2 ^ 3 = {Calculator.Power(2, 3)}");
+Console.WriteLine();
+
+Console.WriteLine("3. Факториал");
+Console.WriteLine($"5! = {Calculator.Factorial(5)}");
+Console.WriteLine();
+
+Console.WriteLine("4. Проверка простых чисел");
+int[] numbers = { 1, 2, 3, 4, 17, 25, 97 };
+
+foreach (int number in numbers)
+{
+    Console.WriteLine($"Число {number}: простое? -> {Calculator.IsPrime(number)}");
+}
+Console.WriteLine();
+
+Console.WriteLine("5. Решение квадратного уравнения");
+double? x1, x2;
+bool hasRoots = Calculator.SolveQuadratic(1, -3, 2, out x1, out x2);
+
+if (hasRoots)
+{
+    Console.WriteLine($"Уравнение x² - 3x + 2 = 0");
+    Console.WriteLine($"x1 = {x1}, x2 = {x2}");
+}
+Console.WriteLine();
+
+Console.WriteLine("6. Демонстрация обработки ошибок");
+
 try
 {
     Calculator.Divide(10, 0);
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"Ошибка при делении на ноль: {ex.GetType().Name}");
-    Console.WriteLine($"Сообщение: {ex.Message}");
+    Console.WriteLine($"Ошибка при делении: {ex.Message}");
 }
-Console.WriteLine();
 
 try
 {
-    Calculator.Factorial(-3);
+    Calculator.Factorial(-1);
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"Ошибка при вычислении факториала: {ex.GetType().Name}");
-    Console.WriteLine($"Сообщение: {ex.Message}");
+    Console.WriteLine($"Ошибка при вычислении факториала: {ex.Message}");
 }
-Console.WriteLine();
 
-Console.WriteLine("Проверка чисел на простоту");
-int[] numbers = { 1, 2, 3, 4, 17, 25, 97 };
-
-foreach (int number in numbers)
+try
 {
-    Console.WriteLine($"Число {number} является простым? -> {Calculator.IsPrime(number)}");
+    Calculator.Factorial(25);
 }
-Console.WriteLine();
-
-Console.WriteLine("Дополнительные методы");
-Console.WriteLine($"2 ^ 5 = {Calculator.Power(2, 5)}");
-Console.WriteLine($"Факториал 5 = {Calculator.Factorial(5)}");
-
-double? x1, x2;
-bool hasRoots = Calculator.SolveQuadratic(1, -5, 6, out x1, out x2);
-
-if (hasRoots)
+catch (Exception ex)
 {
-    Console.WriteLine($"Корни уравнения x² - 5x + 6 = 0: x1 = {x1}, x2 = {x2}");
+    Console.WriteLine($"Ошибка при большом факториале: {ex.Message}");
 }
-else
+
+try
 {
-    Console.WriteLine("Уравнение не имеет действительных корней.");
+    Calculator.SolveQuadratic(0, 2, 1, out _, out _);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Ошибка при решении квадратного уравнения (a = 0): {ex.Message}");
+}
+
+try
+{
+    Calculator.SolveQuadratic(1, 0, 5, out _, out _);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Ошибка при отрицательном дискриминанте: {ex.Message}");
+}
+
+try
+{
+    Calculator.Power(0, -2);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Ошибка при возведении в степень: {ex.Message}");
 }
 
 Console.WriteLine();
